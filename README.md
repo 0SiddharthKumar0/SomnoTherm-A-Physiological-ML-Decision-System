@@ -1,4 +1,4 @@
-# SomnoTherm — AI-Driven Adaptive Sleep & Thermal Regulation System
+# SomnoTherm : AI-Driven Adaptive Sleep & Thermal Regulation System
 
 A production-grade hybrid AI + deterministic control system for smart mattresses. Continuously infers physiological sleep state from embedded sensors and adapts thermal zones to prevent discomfort-driven micro-awakenings — without ever letting ML logic directly command hardware.
 
@@ -30,7 +30,7 @@ The result: users wake up due to thermal discomfort, adjust manually, and fall b
                               ▼
 ┌──────────────────────────────────────────────────────────────────────┐
 │                      SIGNAL PROCESSING LAYER                         │
-│  Noise filtering · Sliding window segmentation (30s–3min windows)   │
+│  Noise filtering · Sliding window segmentation (30s–3min windows)    │
 │  Signal confidence scoring · Cross-sensor validation                 │
 │  Fallback: if confidence < threshold → conservative mode             │
 └─────────────────────────────┬────────────────────────────────────────┘
@@ -38,7 +38,7 @@ The result: users wake up due to thermal discomfort, adjust manually, and fall b
                               ▼
 ┌──────────────────────────────────────────────────────────────────────┐
 │                     FEATURE ENGINEERING LAYER                        │
-│  HR trends & delta signals · HRV features (RMSSD, pNN50)            │
+│  HR trends & delta signals · HRV features (RMSSD, pNN50)             │
 │  Respiration rate & stability · Movement frequency & magnitude       │
 │  User-baseline deviation (personalized relative features)            │
 └─────────────────────────────┬────────────────────────────────────────┘
@@ -47,13 +47,13 @@ The result: users wake up due to thermal discomfort, adjust manually, and fall b
 ┌──────────────────────────────────────────────────────────────────────┐
 │                       ML INFERENCE LAYER                             │
 │                                                                      │
-│  ┌─────────────────────────┐  ┌─────────────────────────────────┐   │
-│  │  Sleep Stage Classifier  │  │  Thermal Discomfort Predictor   │   │
-│  │  (LSTM/GRU time-series)  │  │  (probability of imminent       │   │
-│  │  → AWAKE / LIGHT /       │  │   micro-awakening due to        │   │
-│  │    DEEP / REM            │  │   thermal cause)                │   │
-│  └────────────┬────────────┘  └──────────────┬──────────────────┘   │
-│               │                               │                       │
+│  ┌─────────────────────────┐  ┌─────────────────────────────────┐    │
+│  │  Sleep Stage Classifier │  │  Thermal Discomfort Predictor   │    │
+│  │  (LSTM/GRU time-series) │  │  (probability of imminent       │    │
+│  │  → AWAKE / LIGHT /      │  │   micro-awakening due to        │    │
+│  │    DEEP / REM           │  │   thermal cause)                │    │
+│  └────────────┬────────────┘  └──────────────┬──────────────────┘    │
+│               │                               │                      │
 └───────────────┼───────────────────────────────┼───────────────────────┘
                 │ Probabilistic stage output     │ Discomfort probability
                 └───────────────┬───────────────┘
@@ -66,10 +66,10 @@ The result: users wake up due to thermal discomfort, adjust manually, and fall b
 │                                                                      │
 │  This layer:                                                         │
 │  · Enforces absolute temperature bounds (configurable per user)      │
-│  · Enforces maximum rate of change (°C per minute)                  │
-│  · Applies hysteresis to prevent oscillation                        │
+│  · Enforces maximum rate of change (°C per minute)                   │
+│  · Applies hysteresis to prevent oscillation                         │
 │  · Overrides any ML recommendation that violates safety bounds       │
-│  · Falls back to rule-based control if ML confidence drops          │
+│  · Falls back to rule-based control if ML confidence drops           │
 │                                                                      │
 │  Manual override always takes absolute priority.                     │
 └─────────────────────────────┬────────────────────────────────────────┘
